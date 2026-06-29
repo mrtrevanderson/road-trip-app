@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: #FAF7F2;
+    font-family: 'DM Sans', sans-serif;
+    color: #1A1A1A;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-dm {
+    font-family: 'DM Sans', sans-serif;
+  }
+}
+
+/* Leaflet map container */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  z-index: 0;
+}
+
+/* Paper texture background */
+.paper-texture {
+  background-color: #FAF7F2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Day card expand/collapse animation */
+.day-content {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.day-content.collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+.day-content.expanded {
+  max-height: 9999px;
+  opacity: 1;
+}
+
+/* Packing list checkbox animation */
+@keyframes checkmark {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.check-animate {
+  animation: checkmark 0.2s ease forwards;
+}
+
+/* Marker pulse animation */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.leaflet-marker-icon {
+  transition: transform 0.2s ease;
+}
+
+/* Stat counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-animate {
+  animation: countUp 0.6s ease forwards;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C75B39;
+  border-radius: 3px;
+}
+
+/* Timeline active indicator */
+.timeline-active {
+  border-left: 3px solid #C75B39;
+  background: linear-gradient(to right, rgba(199,91,57,0.06), transparent);
+}
+
+/* Custom leaflet popup */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+.leaflet-popup-tip {
+  background: white !important;
+}
+
+/* Route polyline dash animation */
+@keyframes dash {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Print styles for packing list */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-section { break-inside: avoid; }
+}
